@@ -4,9 +4,15 @@ on:
   push:
     tags: ["v*"]
 
+# Tag builds are never cancelled: a release must always finish.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
       packages: write
